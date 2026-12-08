@@ -37,7 +37,9 @@ red-green-refactor TDD cycles.
 
 Bookkeeping is done by scripts, not by hand. Run each as
 `python3 ~/.claude/skills/spec-implement/scripts/<name>.py <flags>` — one command per
-Bash call, no chaining. Each prints `key=value` lines starting with `status=` (the
+Bash call, no chaining, and no shell variables: write the full literal path of the
+logbook in every call (never `L=...; S=...; python3 $S ...`, never `$VAR`, never `&&` or
+`;`), because commands that expand variables are denied and each denial wastes a turn. Each prints `key=value` lines starting with `status=` (the
 scanner prints JSON); `status=error` carries `message=` and `hint=` and exits 2. Run a
 script with `--help` for its flags.
 
@@ -318,6 +320,11 @@ Invoke `tdd-red` via the `Agent` tool. Pass:
 
 `tdd-red` can write and edit files and run test commands only; it must write only the
 test for this behavior and touch no implementation file.
+
+The `tdd-red` prompt you write must end with this sentence, verbatim:
+> Add tests with Edit or Write. Never append with shell heredocs, `cat >>`, `printf` or
+> redirects, and never use shell variables or loops: your Bash is limited to test runners, so
+> those calls are denied. Run the test command exactly as given in the phase context.
 
 Wait for completion. Capture: test file, test name.
 
