@@ -147,6 +147,10 @@ contested or easily-assumed scope must be named here.
 **Scope** — Free prose estimating affected components, subsystems, or effort. Need not be
 precise — its purpose is to surface hidden dependencies and size the work roughly.
 
+**Given requirements** — Concrete behaviors, names, formats and values the user stated in
+the input, copied as written. Do not summarize, merge or reinterpret them; spec-functional
+must honor them. Omit this section if the input states none.
+
 **Open questions** — Unresolved decisions or external dependencies. Each entry names the
 question and, if known, who owns the answer. Omit this section entirely if no open
 questions exist.
@@ -156,7 +160,8 @@ questions exist.
 Stay at the intent level. This document answers "why this work" and "what outcome is
 wanted" — not "what the system does" or "how it is built." Appropriate vagueness is a
 feature: resolving behavioral or technical questions here short-circuits the stages designed
-to do that work and removes the human judgment gates between them.
+to do that work and removes the human judgment gates between them. The intent-level rule
+applies to what you add, not to requirements given in the input.
 
 Do not include implementation decisions, technology choices, or numbered behavioral
 invariants — those belong in later stages.
