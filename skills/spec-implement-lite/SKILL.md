@@ -6,7 +6,7 @@ description: >
   red-green-refactor until every behavior and invariant has a passing test.
   Prompt-only (lite) version of spec-implement: no scripts, no hooks.
 disable-model-invocation: true
-argument-hint: "<initiative-name> | <path to technical-spec.md>"
+argument-hint: "<initiative-name> | <path to technical-spec.md> [--auto]"
 allowed-tools: Read Glob Grep Write Edit Bash Agent
 effort: high
 ---
@@ -16,6 +16,7 @@ effort: high
 Implement the spec named by `$ARGUMENTS` end-to-end, test first.
 
 ## 1. Read the spec
+- If `$ARGUMENTS` contains `--auto`, remove it from the name and remember auto mode (Step 7).
 - An initiative name means `initiatives/<name>/technical-spec.md` and, if present,
   `initiatives/<name>/functional-spec.md`. A path means that technical spec; look for
   `functional-spec.md` next to it. If the technical spec is missing, say so and stop.
@@ -88,8 +89,34 @@ a `## Implementation files` section listing every file written or modified, one 
 path per line (no brace or wildcard shorthand). `spec-verify-static` and
 `spec-verify-dynamic` read this section.
 
+## 7. Auto verification (only with `--auto`)
+After Step 6, verify and correct without asking, for at most 2 rounds:
+
+1. **Static**: read `~/.claude/skills/spec-verify-static/SKILL.md` and follow it for this
+   initiative. For each uncovered invariant, write a test for it; if the test fails, fix
+   the implementation (minimum change) and run the whole suite.
+2. **Dynamic**: if a `.claude/skills/run-*/SKILL.md` recipe exists, read
+   `~/.claude/skills/spec-verify-dynamic/SKILL.md` and follow it with that recipe. Skip its
+   yes/no confirmation when every dependency is local; if any dependency is production or
+   unknown, do not exercise anything and report it. No recipe: skip dynamic and say so.
+   Exercise every invariant that has a runtime surface against the live app, one by one,
+   as that skill describes; "covered by tests" is not a reason to skip one. For each
+   invariant not exercised, give the skill's skip reason.
+   A denied command never ends this step: try a plain form of it, or note the invariant as
+   not exercised and continue.
+3. **Triage** each failure as `defect`, `flaky` (re-run once), `environment` or
+   `spec-mismatch`. Fix only defects, test first: a test that reproduces the observed
+   failure, confirmed red, then the minimum fix, then the whole suite green. Never edit the
+   specs; report spec mismatches. Touch only files the finding implicates.
+4. Start another round only if this round fixed something; stop after round 2.
+
+Append `## Auto verification` to the logbook: per round, the findings with their triage,
+the fixes with the tests that cover them, anything not exercised, and the stop reason.
+Print a summary: invariants covered (static), passed/failed (dynamic), fixes, open items.
+
 ## Stop and ask when
 - the spec has no usable implementation order;
 - a phase's prerequisites from earlier phases are missing;
 - a phase would write a file a later phase owns;
 - scaffolding contradicts a spec constraint.
+- in auto mode, a fix would require changing the spec.
