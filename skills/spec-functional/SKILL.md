@@ -145,6 +145,10 @@ On (b): stop.
 Draft the full spec — do not ask questions during this step. Everything needed was
 gathered in Steps 1–6. Write in one pass.
 
+Every item under **Given requirements** in initiative.md must be covered by at least one
+invariant, or listed as an explicit open question if the spec departs from it. Before
+writing, check each given requirement against your draft; never drop one silently.
+
 Write to `<project-root>/initiatives/<name>/functional-spec.md`. Create the directory if it does not
 exist.
 
