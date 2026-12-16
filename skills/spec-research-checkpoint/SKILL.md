@@ -7,7 +7,7 @@ description: >
   and safe to repeat; run it before /clear or compaction. Requires spec-research-start.
 disable-model-invocation: true
 argument-hint: "[<topic>]"
-allowed-tools: Read Glob Write Bash(git rev-parse:*)
+allowed-tools: Read Write Bash(git rev-parse:*)
 when_to_use: >
   Invoke mid-research to save progress without closing the phase — before /clear, before
   compaction, or at a natural pause. Use spec-research-end to conclude the research.
@@ -71,8 +71,8 @@ Research file: initiatives/<name>/research/<topic>.md
 Use this name, or enter a different one (kebab-case):
 ```
 
-Use whatever the user confirms. Then use Glob for `initiatives/<name>/research/<topic>.md`
-under the project root. If it exists, read the file, then ask:
+Use whatever the user confirms. Then read
+`<project-root>/initiatives/<name>/research/<topic>.md`. If the read succeeds, ask:
 
 ```
 research/<topic>.md already exists. How do you want to proceed?

@@ -85,7 +85,7 @@ module or directory to start from before proceeding.
 
 **Step 4 — Check for an existing plan**
 
-Use Glob for `initiatives/<name>/technical-spec.md` under the project root to check whether the file exists. If it exists, ask:
+Read `<project-root>/initiatives/<name>/technical-spec.md` to check whether the file exists. If the read succeeds, ask:
 
 ```
 initiatives/<name>/technical-spec.md already exists. How do you want to proceed?

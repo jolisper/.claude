@@ -130,7 +130,7 @@ Does a design mockup exist for this feature?
 
 **Step 7 — Check for an existing spec**
 
-Use Glob for `initiatives/<name>/functional-spec.md` under the project root to check whether the file exists. If it exists, ask:
+Read `<project-root>/initiatives/<name>/functional-spec.md` to check whether the file exists. If the read succeeds, ask:
 
 ```
 initiatives/<name>/functional-spec.md already exists. How do you want to proceed?

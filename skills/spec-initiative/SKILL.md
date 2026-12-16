@@ -7,7 +7,7 @@ description: >
   Goals, Non-goals, and Scope.
 disable-model-invocation: true
 argument-hint: "<description>"
-allowed-tools: Read Glob Write Bash(git rev-parse:*) Bash(git fetch:*) Bash(git checkout:*)
+allowed-tools: Read Write Bash(git rev-parse:*) Bash(git fetch:*) Bash(git checkout:*)
 when_to_use: >
   Invoke when the user wants to start a new initiative, capture the "why" behind upcoming
   work, or create the upstream document that feeds into spec-functional. Run this skill
@@ -92,7 +92,7 @@ Never ask more than one round.
 
 **Step 6 — Check for an existing initiative**
 
-Use Glob for `initiatives/<name>/initiative.md` under the project root to check whether the file exists. If it exists, ask:
+Read `<project-root>/initiatives/<name>/initiative.md` to check whether the file exists. If the read succeeds, ask:
 
 ```
 initiatives/<name>/initiative.md already exists. How do you want to proceed?
