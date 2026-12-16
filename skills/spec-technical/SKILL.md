@@ -65,12 +65,10 @@ facts about this codebase: `tested` findings were verified elsewhere, `documente
 cite the research file when the plan builds on it. If research conflicts with the code,
 the code wins — say so in the plan.
 
-Use Glob to locate source files at the project root. If no source files are found, stop:
-
-```
-No codebase found at the project root.
-technical-spec.md requires an existing codebase to research.
-```
+Use Glob to locate source files at the project root. If no source files are found, this is
+a greenfield project: do not stop. Skip the codebase reading below and plan the new code
+from the functional spec, the research and the stack the initiative names (or a conventional
+one for its language). In Context, say that there is no existing code.
 
 Otherwise, read the codebase to understand:
 
