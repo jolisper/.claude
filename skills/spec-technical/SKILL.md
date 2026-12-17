@@ -6,7 +6,7 @@ description: >
   Use when the user asks for a technical spec, implementation plan, or technical-spec.md.
   Requires a functional-spec.md written by spec-functional — stops if none exists.
 disable-model-invocation: true
-argument-hint: "[<id>]"
+argument-hint: "[<id>] [--auto]"
 allowed-tools: Read Glob Grep AskUserQuestion Write Bash(git rev-parse:*)
 when_to_use: >
   Invoke when the user asks for a technical spec, implementation plan, technical-spec.md,
@@ -21,6 +21,20 @@ interfaces are introduced, how the work is sequenced, and how each behavioral in
 from the functional spec will be verified.
 
 Requires a `functional-spec.md` written by `spec-functional`. Will not proceed without one.
+
+## Auto mode (`--auto`)
+
+If `$ARGUMENTS` contains `--auto`, remove it and run without asking anything: never print a
+menu or a question, never call `AskUserQuestion`, never wait for a reply. Auto answers:
+Step 3 pick the starting module with the decision rule; Step 4 overwrite (a). Where the plan
+must choose between reasonable approaches the specs leave open, choose with the rule.
+
+Decision rule: as defined in `~/.claude/skills/spec-initiative/SKILL.md` (Auto mode): first
+the specs, then research or existing code, then the conventional default for the stack.
+Append each choice a reviewer might want to change (stack, layout, libraries, a behavior
+the functional spec left open) to `initiatives/<name>/decisions.md` under
+`## spec-technical`, one line each: `- <question> → <choice> (<prior|default>)`. Create the
+file or the heading if missing.
 
 ## Steps
 

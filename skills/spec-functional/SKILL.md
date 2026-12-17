@@ -6,7 +6,7 @@ description: >
   to define what a feature should do before implementation. Always run before spec-technical —
   functional-spec.md is the required input for the technical plan.
 disable-model-invocation: true
-argument-hint: "<definition>"
+argument-hint: "<definition> [--auto]"
 allowed-tools: Read Glob Grep AskUserQuestion Write Bash(git rev-parse:*)
 when_to_use: >
   Invoke when the user asks for a functional spec, PRD, behavioral contract, functional-spec.md,
@@ -19,6 +19,20 @@ effort: high
 Write a `functional-spec.md` behavioral spec for a feature. The functional spec defines what the
 consumer observes, what invariants hold, and what edge cases must be handled — with no
 implementation details. It is the source of truth for what the feature does.
+
+## Auto mode (`--auto`)
+
+If `$ARGUMENTS` contains `--auto`, remove it and run without asking anything: never print a
+menu or a question, never call `AskUserQuestion`, never wait for a reply. Auto answers:
+Step 3 use the inherited or suggested name; Step 4 continue without an unreadable file (a);
+Step 5 resolve every gap with the decision rule instead of asking; Step 6 no mockup (b);
+Step 7 overwrite (a). In Step 8, never write an open question: resolve it with the rule.
+
+Decision rule: as defined in `~/.claude/skills/spec-initiative/SKILL.md` (Auto mode): first
+the input and Given requirements, then earlier specs, research or code, then the
+conventional default. Append each choice settled by the second or third source to
+`initiatives/<name>/decisions.md` under `## spec-functional`, one line each:
+`- <question> → <choice> (<prior|default>)`. Create the file or the heading if missing.
 
 ## Steps
 

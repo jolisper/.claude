@@ -17,6 +17,11 @@ Implement the spec named by `$ARGUMENTS` end-to-end, test first.
 
 ## 1. Read the spec
 - If `$ARGUMENTS` contains `--auto`, remove it from the name and remember auto mode (Step 7).
+  In auto mode, never print a menu or wait for a reply: in Step 2 proceed (a), in Step 3
+  start from the first pending phase (a), or resume after the last completed phase (a).
+  Where the spec leaves a choice open, pick the conventional default and append it to
+  `initiatives/<name>/decisions.md` under `## spec-implement-lite`, one line each:
+  `- <question> → <choice> (default)`. Create the file or the heading if missing.
 - An initiative name means `initiatives/<name>/technical-spec.md` and, if present,
   `initiatives/<name>/functional-spec.md`. A path means that technical spec; look for
   `functional-spec.md` next to it. If the technical spec is missing, say so and stop.
@@ -120,3 +125,5 @@ Print a summary: invariants covered (static), passed/failed (dynamic), fixes, op
 - a phase would write a file a later phase owns;
 - scaffolding contradicts a spec constraint.
 - in auto mode, a fix would require changing the spec.
+
+In auto mode, "ask" means stop and report the reason; nobody will reply.

@@ -6,8 +6,8 @@ description: >
   Accepts a free-form description and produces a structured document covering Problem,
   Goals, Non-goals, and Scope.
 disable-model-invocation: true
-argument-hint: "<description>"
-allowed-tools: Read Write Bash(git rev-parse:*) Bash(git fetch:*) Bash(git checkout:*)
+argument-hint: "<description> [--auto]"
+allowed-tools: Read Write Agent Bash(git rev-parse:*) Bash(git fetch:*) Bash(git checkout:*)
 when_to_use: >
   Invoke when the user wants to start a new initiative, capture the "why" behind upcoming
   work, or create the upstream document that feeds into spec-functional. Run this skill
@@ -20,6 +20,26 @@ pipeline. This document operates at the intent level: it captures why the work e
 outcome is wanted, before any behavioral or technical decisions are made.
 
 **All prompts use plain text menus — never call AskUserQuestion.**
+
+## Auto mode (`--auto`)
+
+If `$ARGUMENTS` contains `--auto`, remove it from the description and run the whole
+pipeline without asking anything: this skill, then spec-functional, spec-technical and
+spec-implement-lite (Step 8). In auto mode, never print a menu or a question and never wait
+for a reply; each menu below has its auto answer here:
+
+- Step 3: use the suggested name. Step 4: if `origin/main` is unavailable, branch from the
+  current HEAD; if the branch exists, check it out (a). Step 6: overwrite (a).
+- Step 5 and Open questions: do not ask; resolve every gap with the decision rule.
+
+**Decision rule** (shared by every skill in the pipeline): resolve each question with the
+first source that settles it: (1) the input and its Given requirements; (2) earlier specs,
+research or existing code; (3) the conventional default, the simplest behavior that is
+standard for the stack and contradicts neither (1) nor (2), preferring explicit rejection
+of bad input over silent acceptance. Never leave a question open. Log every choice settled
+by (2) or (3) in `initiatives/<name>/decisions.md` as one line under the step's heading:
+`- <question> → <choice> (<prior|default>)`. Log only what a reviewer might want to
+change; choices settled by (1) are not logged.
 
 ## Steps
 
@@ -121,7 +141,18 @@ started: <YYYY-MM-DD>
 ---
 ```
 
-After both writes succeed, output:
+In auto mode, also write `<project-root>/initiatives/<name>/decisions.md`:
+
+```
+# Automatic decisions: <name>
+
+Choices the pipeline made without asking. To change one, cite its line and ask.
+
+## spec-initiative
+<one line per decision, or "- none">
+```
+
+After the writes succeed, output (manual mode; in auto mode go to Step 8):
 
 ```
 initiatives/<name>/initiative.md written.
@@ -129,6 +160,21 @@ initiatives/<name>/logbook.md created.
 Next: /spec-functional initiatives/<name>/initiative.md
       (or /spec-research-start first, if the open questions are too large for the codebase alone)
 ```
+
+**Step 8 — Run the rest of the pipeline (auto mode only)**
+
+Run these in order, each in its own general-purpose subagent so it starts with a fresh
+context. Give each this prompt: "Read `~/.claude/skills/<skill>/SKILL.md` and follow it with
+arguments `<arguments>`. Project root: `<project-root>`. Auto mode: nobody will answer;
+never ask or wait."
+
+1. `spec-functional` with `initiatives/<name>/initiative.md --auto` → `functional-spec.md`
+2. `spec-technical` with `<name> --auto` → `technical-spec.md`
+3. `spec-implement-lite` with `<name> --auto` → implementation, logbook marked complete
+
+After each step, check that its output exists. If it does not, or the subagent reports that
+it stopped, stop the pipeline and report which step failed and why. When all steps finish,
+print the implementation summary and the path to `decisions.md`.
 
 ## initiative.md structure
 
@@ -153,7 +199,7 @@ must honor them. Omit this section if the input states none.
 
 **Open questions** — Unresolved decisions or external dependencies. Each entry names the
 question and, if known, who owns the answer. Omit this section entirely if no open
-questions exist.
+questions exist. In auto mode, omit it: every question is resolved and logged instead.
 
 ## Writing guidance
 
