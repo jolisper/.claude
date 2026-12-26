@@ -1,8 +1,12 @@
 import type { Strategy } from '../types.ts'
 import { correctionLabel } from '../label.ts'
+import { lenientStrategy } from './lenient.ts'
 
 export function createStrictStrategy(): Strategy {
   return {
+    // Only grammar errors block; style suggestions are shown as a toast, as in
+    // lenient mode.
+    //
     // A second consecutive correction of the same kind passes through — Haiku
     // flagging the same kind of issue twice in a row, even with different
     // wording, is a strong signal it's nagging rather than catching a real
@@ -10,7 +14,11 @@ export function createStrictStrategy(): Strategy {
     // is read from the session's own log: the previous entry must be a blocked
     // correction of the same kind. A clean, passed or other-kind entry means
     // this one is blocked.
-    decide(_config, correction, previous) {
+    decide(config, correction, previous) {
+      if (correction.kind === 'style') {
+        return lenientStrategy.decide(config, correction, previous)
+      }
+
       if (previous && previous.action === 'drop' && previous.result === correction.kind) {
         return { type: 'pass' }
       }

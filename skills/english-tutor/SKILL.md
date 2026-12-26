@@ -37,7 +37,7 @@ python3 ~/.claude/skills/english-tutor/scripts/toggle.py strict off
 ```
 
 Parse stdout for `strict=<value>`:
-- `strict=on`  → "Strict mode is now **on**. Messages with English errors will be blocked until corrected."
+- `strict=on`  → "Strict mode is now **on**. Messages with grammar errors will be blocked until corrected; style suggestions are shown as hints only."
 - `strict=off` → "Strict mode is now **off**. English corrections will be shown as hints only."
 
 ### Review mistakes (`review [days]`, default 30)

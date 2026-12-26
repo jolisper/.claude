@@ -142,7 +142,7 @@ The family is biased toward code projects. For non-code work (config, skills, pr
 Corrects non-native English phrasing in submitted prompts via an isolated model call (TypeScript hooks in `mods/english-tutor/hooks/`).
 
 - Classifies each correction as **error** or **style** and shows it as a toast instead of leaking it into the conversation context.
-- **Strict mode** blocks the prompt until you retry with a corrected version; unchanged retries are rejected and only the first consecutive style-only correction blocks. **Lenient mode** only informs.
+- **Strict mode** blocks the prompt on grammar errors until you retry with a corrected version; unchanged retries are rejected, and style suggestions are only shown as hints. **Lenient mode** only informs.
 - Ignores a lowercase first letter and agent hand-back messages.
 - Logs checked prompts (with session id) to daily JSONL files in `~/.english-tutor/logs/`; `/english-tutor` reviews mistakes and gives recommendations.
 - Defaults to disabled when absent from settings; toggle with `/english-tutor`.
