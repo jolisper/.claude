@@ -119,11 +119,10 @@ function extractCorrection(modelText: string, originalPrompt: string): Correctio
     return null
   }
 
-  const block: string[] = []
-  for (const line of lines) {
-    if (!line.trim()) break
-    block.push(line.replace(/^>/, '').trim())
-  }
+  // Keep blank lines: a multi-paragraph prompt (e.g. "[Image #1]\n\n<text>")
+  // comes back multi-paragraph, and stopping at the first blank line kept only
+  // the first paragraph.
+  const block = lines.map(line => line.replace(/^>/, '').trim())
 
   // Strip the prefix from the whole block, not just the first line — for
   // multi-line prompts the model may put the prefix alone on its own line
